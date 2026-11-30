@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import { img } from '../lib/images';
+import items from '../data/gallery.json';
+import Words from './Words.astro';
+---
+<section class="gallery" id="gallery" aria-labelledby="gallery-title">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow" data-fade>Gallery</p>
+      <h2 class="h-section" id="gallery-title"><Words text="Rooms, sites and finished work." /></h2>
+    </div>
+    <div class="masonry">
+      {[0, 1, 2].map((c) => (
+        <div class="col">
+          {items.filter((g) => g.col === c).map((g) => (
+            <figure data-fade style={`--ar:${g.ar}`}>
+              <Image src={img(g.img)} alt={g.alt} widths={[480, 800, 1200]} sizes="(max-width: 400px) 100vw, (max-width: 1100px) 50vw, 33vw" quality={78} />
+              <span class={`photo-label${g.built ? ' built' : ''}`}>{g.label}</span>
+            </figure>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .gallery { padding: 120px 0 128px; }
+  .head { display: grid; gap: 22px; margin-bottom: 52px; }
+  .masonry { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: start; }
+  .col { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+  figure { position: relative; margin: 0; overflow: hidden; background: var(--concrete-2); aspect-ratio: var(--ar); }
+  figure :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--ease); }
+  figure:hover :global(img) { transform: scale(1.03); }
+  .photo-label { top: auto; bottom: 16px; left: 16px; max-width: calc(100% - 32px); }
+  .photo-label.built { background: #000; color: #fff; }
+  @media (max-width: 1100px) {
+    .gallery { padding: 96px 0 104px; }
+    .masonry { grid-template-columns: 1fr 1fr; gap: 16px; }
+    .col { display: contents; }
+    figure { aspect-ratio: 4 / 3; }
+  }
+  @media (max-width: 560px) {
+    .gallery { padding: 72px 0; }
+    .head { margin-bottom: 32px; }
+    .photo-label { font-size: 12px; left: 10px; bottom: 10px; max-width: calc(100% - 20px); }
+  }
+  @media (max-width: 400px) { .masonry { grid-template-columns: 1fr; } }
+</style>

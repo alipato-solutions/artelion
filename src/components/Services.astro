@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import { img } from '../lib/images';
+import services from '../data/services.json';
+import Words from './Words.astro';
+---
+<section class="services" id="services" aria-labelledby="services-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="h-section" id="services-title"><Words text="One studio, from the first sketch to the last coat." /></h2>
+      <div class="side" data-fade>
+        <p>Architecture, interior design and engineering under one roof, for low to mid-range homes, apartments, shops and office fit-outs.</p>
+      </div>
+    </div>
+    <ol class="list">
+      {services.map((s) => (
+        <li class="row">
+          <span class="rule" data-line></span>
+          <div class="body" data-fade>
+            <p class="num">{s.n}</p>
+            <h3>{s.title}</h3>
+            <p class="blurb">{s.blurb}</p>
+            <div class="crop"><Image src={img(s.img)} alt={s.alt} widths={[400, 640, 900]} sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 300px" quality={75} /></div>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .services { background: var(--concrete-2); padding: 120px 0 128px; }
+  .list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 32px; }
+  .row { position: relative; min-width: 0; }
+  .rule { display: block; height: 1px; background: var(--ink); }
+  .body { padding-top: 20px; display: flex; flex-direction: column; height: 100%; }
+  .num { font: 600 13px/1 var(--sans); letter-spacing: 0.14em; color: var(--muted); }
+  h3 { margin-top: 18px; font: 400 24px/1.2 var(--serif); letter-spacing: -0.01em; }
+  .blurb { margin-top: 10px; font-size: 15px; line-height: 1.55; color: var(--muted); }
+  .crop { margin-top: auto; padding-top: 24px; }
+  .crop :global(img) { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  @media (max-width: 1100px) {
+    .services { padding: 96px 0 104px; }
+    .list { grid-template-columns: 1fr 1fr; row-gap: 48px; }
+  }
+  @media (max-width: 560px) {
+    .services { padding: 72px 0; }
+    .list { grid-template-columns: 1fr; row-gap: 40px; }
+    h3 { font-size: 20px; }
+    .body { flex-direction: column; }
+    .crop { order: -1; padding: 20px 0 0; margin: 0; }
+    .num { margin-top: 18px; }
+  }
+</style>

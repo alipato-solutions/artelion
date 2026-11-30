@@ -1,0 +1,16 @@
+[
+  { "title": "2-Storey Residence", "place": "Lubao, Pampanga, 2023", "note": "Full interiors.", "status": "ongoing", "interiors": true, "img": "p19_11", "alt": "3D design of a two-storey residence in Lubao, Pampanga" },
+  { "title": "Interior Fit-out, Le Couleur Shop", "place": "St. Luke's BGC, Taguig City, 2023", "note": "", "status": "ongoing", "interiors": true, "img": "p14_05", "alt": "Interior design of the Le Couleur Shop salon" },
+  { "title": "Warehouse Face-lift", "place": "Marilao, Bulacan, 2021", "note": "", "status": "finished", "interiors": false, "img": "p42_03", "alt": "Warehouse face-lift design in Marilao, Bulacan" },
+  { "title": "2-Storey Residence", "place": "Antipolo City, Rizal, 2024", "note": "", "status": "ongoing", "interiors": false, "img": "p07_16", "alt": "3D design of a two-storey residence in Antipolo City, Rizal" },
+  { "title": "2-Storey 15-Unit Apartment", "place": "Paniqui, Tarlac, 2024", "note": "With a ground-floor cafe and laundromat.", "status": "ongoing", "interiors": false, "img": "p06_02", "alt": "3D design of a two-storey apartment with a cafe and laundromat in Paniqui, Tarlac" },
+  { "title": "Landscape and Interior Design", "place": "Parang, Marikina, 2023", "note": "", "status": "ongoing", "interiors": true, "img": "p17_08", "alt": "Landscape design with a stepped garden in Parang, Marikina" },
+  { "title": "3-Storey Residence", "place": "Malolos, Bulacan, 2024", "note": "", "status": "ongoing", "interiors": false, "img": "p05_05", "alt": "3D design of a three-storey residence in Malolos, Bulacan" },
+  { "title": "2-Storey 4-Unit Apartment", "place": "Mexico, Pampanga, 2023", "note": "", "status": "ongoing", "interiors": false, "img": "p08_00", "alt": "3D design of a two-storey four-unit apartment in Mexico, Pampanga" },
+  { "title": "2-Storey 2-Unit Apartment", "place": "Mexico, Pampanga, 2023", "note": "", "status": "ongoing", "interiors": false, "img": "p09_12", "alt": "3D design of a two-storey two-unit apartment in Mexico, Pampanga" },
+  { "title": "House Renovation", "place": "General Trias, Cavite, 2024", "note": "", "status": "ongoing", "interiors": false, "img": "p10_16", "alt": "3D design of a renovated house in General Trias, Cavite" },
+  { "title": "2-Storey Residence Renovation", "place": "Greenmeadows, Quezon City, 2024", "note": "Pool and outdoor dining.", "status": "ongoing", "interiors": false, "img": "p13_00", "alt": "3D design of a pool and outdoor dining area in Greenmeadows, Quezon City" },
+  { "title": "Renovation / Extension", "place": "General Trias, Cavite, 2023", "note": "", "status": "finished", "interiors": false, "img": "p38_02", "alt": "The finished house in General Trias, Cavite" },
+  { "title": "Restaurant Fit-out", "place": "Metro Manila, 2022", "note": "", "status": "finished", "interiors": true, "img": "p41_02", "alt": "Restaurant interior design with timber tables and hanging plants" },
+  { "title": "Modern Contemporary Residence", "place": "Guagua, Pampanga, 2023", "note": "", "status": "finished", "interiors": true, "img": "p37_08", "alt": "Bedroom interior of a modern contemporary residence in Guagua, Pampanga" }
+]

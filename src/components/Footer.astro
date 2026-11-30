@@ -1,0 +1,44 @@
+---
+import { getSite } from '../lib/site';
+import logo from '../assets/logo/logo-studio-artelion.jpg';
+import Icon from './Icon.astro';
+const site = await getSite();
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="ft">
+      <img src={logo.src} width={logo.width} height={logo.height} alt={`${site.name}, ${site.tagline}`}>
+      <p>Design and build projects in Metro Manila, Bulacan, Pampanga, Tarlac, Rizal and Cavite. Message us on Facebook or Instagram to start.</p>
+      <div class="soc">
+        {site.facebook && <a href={site.facebook} target="_blank" rel="noopener" aria-label={`${site.name} on Facebook`}><Icon name="facebook" /></a>}
+        {site.instagram && <a href={site.instagram} target="_blank" rel="noopener" aria-label={`${site.name} on Instagram`}><Icon name="instagram" strokeWidth={1.8} /></a>}
+        {site.phone && <a href={`tel:${site.phone.replace(/[^+\d]/g, '')}`} aria-label="Call us"><Icon name="phone" /></a>}
+        {site.email && <a href={`mailto:${site.email}`} aria-label="Email us"><Icon name="mail" /></a>}
+      </div>
+    </div>
+    <div class="legal"><span>&copy; 2026 {site.name}. {site.tagline}.</span><span>Architecture, Interior Design and Engineering</span></div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: #000; color: #fff; padding: 56px 0 36px; }
+  .ft { display: grid; grid-template-columns: 5fr 4fr 3fr; gap: 32px; align-items: center; }
+  .ft img { height: 66px; width: auto; }
+  .ft p { color: var(--on-black); font-size: 15px; }
+  .soc { display: flex; gap: 12px; justify-content: flex-end; }
+  .soc a { width: 48px; height: 48px; border: 1px solid #3a3833; border-radius: 50%; display: grid; place-items: center; transition: border-color 0.2s, color 0.2s; }
+  .soc a:hover { border-color: var(--gold); color: var(--gold); }
+  .soc :global(svg) { width: 20px; height: 20px; }
+  .legal { margin-top: 40px; padding-top: 18px; border-top: 1px solid #2a2824; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--on-black-soft); }
+  @media (max-width: 1100px) {
+    .ft { grid-template-columns: 1fr; justify-items: start; gap: 24px; }
+    .soc { justify-content: flex-start; }
+  }
+  @media (max-width: 560px) {
+    .site-footer { padding: 44px 0 28px; }
+    .ft { justify-items: center; text-align: center; }
+    .ft img { height: 56px; }
+    .soc { justify-content: center; }
+    .legal { flex-direction: column; text-align: center; margin-top: 28px; }
+  }
+</style>

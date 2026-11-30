@@ -1,0 +1,66 @@
+[
+  {
+    "img": "p55_00",
+    "alt": "Industrial-style living room with a brick wall and sectional sofa",
+    "label": "Living room design",
+    "built": false,
+    "col": 0,
+    "ar": "3/2"
+  },
+  {
+    "img": "p45_01",
+    "alt": "A built house wrapped in climbing plants in Tagaytay Highlands",
+    "label": "Built: Tagaytay Highlands",
+    "built": true,
+    "col": 0,
+    "ar": "4/3"
+  },
+  {
+    "img": "p53_03",
+    "alt": "Open-plan kitchen and dining design",
+    "label": "Kitchen and dining design",
+    "built": false,
+    "col": 0,
+    "ar": "1.79/1"
+  },
+  {
+    "img": "p34_04",
+    "alt": "Interior of a house under construction",
+    "label": "On site: construction progress",
+    "built": true,
+    "col": 1,
+    "ar": "1/1"
+  },
+  {
+    "img": "p21_04",
+    "alt": "Courtyard lounge design with timber decking",
+    "label": "Courtyard, Lubao, Pampanga",
+    "built": false,
+    "col": 1,
+    "ar": "1.02/1"
+  },
+  {
+    "img": "p46_06",
+    "alt": "Living room of a Tagaytay Highlands home under site supervision",
+    "label": "On site: Tagaytay Highlands",
+    "built": true,
+    "col": 2,
+    "ar": "4/3"
+  },
+  {
+    "img": "p56_01",
+    "alt": "Dark kitchen design with a blue island",
+    "label": "Kitchen design",
+    "built": false,
+    "col": 2,
+    "ar": "3/2"
+  },
+  {
+    "img": "p22_09",
+    "alt": "Bunk-bed room design with a central stair",
+    "label": "Bunk room, Lubao, Pampanga",
+    "built": false,
+    "col": 2,
+    "ar": "1.79/1"
+  }
+]

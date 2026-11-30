@@ -1,0 +1,47 @@
+---
+import { getSite, primaryContact } from '../lib/site';
+import misc from '../data/misc.json';
+import Icon from './Icon.astro';
+import Words from './Words.astro';
+const site = await getSite();
+const cta = primaryContact(site);
+---
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap grid">
+    <div class="ask">
+      <p class="eyebrow" data-fade>Start a project</p>
+      <h2 class="h-section" id="contact-title"><Words text="Tell us about your lot." /></h2>
+      <p class="lede" data-fade>Message the studio on Facebook with your location, your lot size and what you want to build or fix. We reply with questions, not a sales pitch.</p>
+      <div class="actions" data-fade>
+        {cta && <a class="btn btn-dark btn-block" href={cta.href} target="_blank" rel="noopener"><Icon name="messenger" class="ico" />Start your project</a>}
+        {site.instagram && <a class="btn btn-outline btn-block" href={site.instagram} target="_blank" rel="noopener"><Icon name="instagram" class="ico" />Instagram</a>}
+      </div>
+    </div>
+    <div class="areas" data-fade>
+      <h3 class="eyebrow">Where we build</h3>
+      <ul>
+        {misc.areas.map((a) => <li>{a}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact { background: var(--paper); padding: 120px 0 128px; }
+  .grid { display: grid; grid-template-columns: 7fr 5fr; gap: 64px; align-items: start; }
+  .ask { display: grid; gap: 24px; justify-items: start; }
+  .lede { max-width: 520px; color: var(--muted); }
+  .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; }
+  .areas ul { margin-top: 20px; }
+  .areas li { padding: 16px 0; border-top: 1px solid var(--rule); font: 400 24px/1.2 var(--serif); letter-spacing: -0.01em; }
+  .areas li:last-child { border-bottom: 1px solid var(--rule); }
+  @media (max-width: 1100px) {
+    .contact { padding: 96px 0 104px; }
+    .grid { grid-template-columns: 1fr; gap: 56px; }
+  }
+  @media (max-width: 560px) {
+    .contact { padding: 72px 0; }
+    .actions { flex-direction: column; align-self: stretch; }
+    .areas li { font-size: 20px; }
+  }
+</style>

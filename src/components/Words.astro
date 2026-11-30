@@ -1,0 +1,6 @@
+---
+// Splits a heading into word spans for the masked reveal. The text stays whole in the DOM (readable without JS).
+interface Props { text: string }
+const words = Astro.props.text.split(' ');
+---
+{words.map((w, i) => (<><span class="w"><span>{w}</span></span>{i < words.length - 1 ? ' ' : ''}</>))}

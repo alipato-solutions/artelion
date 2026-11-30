@@ -1,0 +1,33 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+*.log
+
+# environment
+.env
+.env.*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Demo Room QA screenshots
+_qa/
+
+# Demo Room working folders (client source files, extraction intermediates, design explorations)
+_originals/
+_extracted/
+_proposals/
+QA-REPORT.md
+
+# Stray Windows cache folder created by a tool expanding %SystemDrive% literally
+%SystemDrive%/

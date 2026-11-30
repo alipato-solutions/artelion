@@ -1,0 +1,59 @@
+---
+import team from '../data/team.json';
+import misc from '../data/misc.json';
+import Words from './Words.astro';
+---
+<section class="studio" id="studio" aria-labelledby="studio-title">
+  <div class="wrap grid">
+    <div class="about">
+      <p class="eyebrow" data-fade>The studio</p>
+      <h2 class="h-section" id="studio-title"><Words text="Small, licensed and on site." /></h2>
+      <div class="copy" data-fade>
+        <p>Studio Artelion is a design and build studio for architecture, interior design and engineering. We keep the team small so the people you meet in the first message are the people on your site.</p>
+        <p>We carry a project from concept and 3D visualization through working drawings to construction and supervision, for functional, sustainable and timeless spaces on budgets the big firms ignore.</p>
+      </div>
+      <ul class="values" data-fade aria-label="Our values">
+        {misc.values.map((v) => <li>{v}</li>)}
+      </ul>
+    </div>
+    <ul class="team">
+      {team.map((m) => (
+        <li class="member" data-fade>
+          <span class="seal" aria-hidden="true">{m.initials}</span>
+          <div>
+            <h3>{m.name}</h3>
+            <p class="role">{m.role}</p>
+            <p class="detail">{m.detail}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .studio { padding: 120px 0 128px; }
+  .grid { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: start; }
+  .about { display: grid; gap: 24px; min-width: 0; }
+  .about h2 { margin-top: 4px; }
+  .copy { display: grid; gap: 16px; max-width: 520px; color: var(--muted); }
+  .values { display: grid; grid-template-columns: 1fr 1fr; max-width: 520px; margin-top: 8px; }
+  .values li { padding: 12px 0; border-top: 1px solid var(--rule); font: 600 14px/1.2 var(--sans); letter-spacing: 0.04em; }
+  .values li:nth-last-child(-n + 2) { border-bottom: 1px solid var(--rule); }
+  .team { display: grid; }
+  .member { display: grid; grid-template-columns: 64px 1fr; gap: 24px; padding: 28px 0; border-top: 1px solid var(--rule); }
+  .member:last-child { border-bottom: 1px solid var(--rule); }
+  .seal { width: 56px; height: 56px; border: 1px solid var(--gold); border-radius: 50%; display: grid; place-items: center; background: #000; color: var(--gold); font: 600 15px/1 var(--sans); letter-spacing: 0.06em; }
+  h3 { font: 400 24px/1.2 var(--serif); letter-spacing: -0.01em; }
+  .role { margin-top: 6px; font: 600 13px/1.4 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .detail { margin-top: 12px; font-size: 15px; line-height: 1.6; max-width: 62ch; }
+  @media (max-width: 1100px) {
+    .studio { padding: 96px 0 104px; }
+    .grid { grid-template-columns: 1fr; gap: 48px; }
+  }
+  @media (max-width: 560px) {
+    .studio { padding: 72px 0; }
+    .member { grid-template-columns: 1fr; gap: 14px; }
+    h3 { font-size: 20px; }
+  }
+</style>

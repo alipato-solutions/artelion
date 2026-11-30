@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Projects from '../components/Projects.astro';
+import Services from '../components/Services.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
+import Studio from '../components/Studio.astro';
+import Reviews from '../components/Reviews.astro';
+import Gallery from '../components/Gallery.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+---
+<BaseLayout>
+  <Header />
+  <main id="main">
+    <Hero />
+    <Projects />
+    <Services />
+    <BeforeAfter />
+    <Studio />
+    <Reviews />
+    <Gallery />
+    <Contact />
+  </main>
+  <Footer />
+  <script>
+    import '../scripts/motion';
+  </script>
+</BaseLayout>

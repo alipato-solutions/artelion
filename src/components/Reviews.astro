@@ -1,0 +1,42 @@
+---
+import reviews from '../data/reviews.json';
+import Words from './Words.astro';
+---
+<section class="reviews" aria-labelledby="reviews-title">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow" data-fade>Kind words</p>
+      <h2 class="h-section" id="reviews-title"><Words text="What clients tell us." /></h2>
+    </div>
+    <ul class="quotes">
+      {reviews.map((r) => (
+        <li data-fade>
+          <blockquote>
+            <p>&ldquo;{r.quote}&rdquo;</p>
+            <footer><b>{r.name}</b><span>{r.place}, {r.type}</span></footer>
+          </blockquote>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .reviews { background: var(--concrete-2); padding: 120px 0 128px; }
+  .head { display: grid; gap: 22px; margin-bottom: 52px; }
+  .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  li { border-top: 1px solid var(--ink); padding-top: 28px; }
+  blockquote { margin: 0; display: flex; flex-direction: column; gap: 28px; height: 100%; }
+  blockquote p { font: 400 22px/1.4 var(--serif); letter-spacing: -0.01em; }
+  footer { margin-top: auto; display: grid; gap: 2px; font-size: 15px; color: var(--muted); }
+  footer b { color: var(--ink); font-weight: 600; }
+  @media (max-width: 1100px) {
+    .reviews { padding: 96px 0 104px; }
+    .quotes { grid-template-columns: 1fr; gap: 36px; }
+  }
+  @media (max-width: 560px) {
+    .reviews { padding: 72px 0; }
+    .head { margin-bottom: 32px; }
+    blockquote p { font-size: 20px; }
+  }
+</style>

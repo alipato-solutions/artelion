@@ -1,0 +1,107 @@
+---
+import projects from '../data/projects.json';
+import Icon from './Icon.astro';
+import Words from './Words.astro';
+import ProjectCard from './ProjectCard.astro';
+const [a, b, c] = projects;
+const row = projects.slice(3, 6);
+const filters = [
+  { key: 'all', label: 'All' },
+  { key: 'ongoing', label: 'On-going' },
+  { key: 'finished', label: 'Finished' },
+  { key: 'interiors', label: 'Interiors' },
+];
+---
+<section class="projects" id="projects" aria-labelledby="projects-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="h-section" id="projects-title"><Words text="From Pampanga homes to a salon in BGC." /></h2>
+      <div class="side" data-fade>
+        <p>Every project starts as a 3D you can walk through, so you see the finished space before the first hollow block is laid.</p>
+        <button class="txt-link see-all" type="button" aria-expanded="false" aria-controls="all-projects" hidden>
+          <span class="t-open">See all projects</span><span class="t-close">Show fewer projects</span>
+          <Icon name="arrow" class="ico" />
+        </button>
+      </div>
+    </div>
+
+    <div class="curated">
+      <div class="pj-grid">
+        <ProjectCard {...a} size="main" sizes="(max-width: 1100px) 100vw, 760px" />
+        <div class="pj-side">
+          <ProjectCard {...b} size="side" sizes="(max-width: 1100px) 100vw, 540px" />
+          <ProjectCard {...c} size="side" sizes="(max-width: 1100px) 100vw, 540px" />
+        </div>
+      </div>
+      <div class="pj-row">
+        {row.map((p) => <ProjectCard {...p} />)}
+      </div>
+    </div>
+
+    <div class="all" id="all-projects" hidden>
+      <div class="filters" role="group" aria-label="Filter projects">
+        {filters.map((f, i) => <button type="button" class="chip" data-filter={f.key} aria-pressed={i === 0 ? 'true' : 'false'}>{f.label}</button>)}
+      </div>
+      <div class="pj-row all-grid">
+        {projects.map((p) => <ProjectCard {...p} filterable />)}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .projects { padding: 120px 0 128px; }
+  .see-all { background: none; border-top: 0; border-left: 0; border-right: 0; font: 600 16px/1.6 var(--sans); color: var(--ink); cursor: pointer; padding-left: 0; padding-right: 0; }
+  .see-all[hidden] { display: none; }
+  .see-all .t-close { display: none; }
+  .see-all[aria-expanded='true'] .t-close { display: inline; }
+  .see-all[aria-expanded='true'] .t-open { display: none; }
+  .pj-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 32px; }
+  .pj-side { display: grid; grid-template-rows: 1fr 1fr; gap: 32px; }
+  .pj-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 56px; }
+  .all-grid { margin-top: 0; row-gap: 48px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 40px; }
+  .chip { height: 40px; padding: 0 18px; border: 1px solid var(--ink); background: transparent; color: var(--ink); font: 600 14px/1 var(--sans); letter-spacing: 0.02em; cursor: pointer; transition: background 0.2s, color 0.2s; }
+  .chip:hover { background: var(--concrete-2); }
+  .chip[aria-pressed='true'] { background: var(--ink); color: #fff; }
+  @media (max-width: 1100px) {
+    .projects { padding: 96px 0 104px; }
+    .pj-grid { grid-template-columns: 1fr; }
+    .pj-side { grid-template-rows: none; grid-template-columns: 1fr 1fr; }
+    .pj-row { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 760px) {
+    .pj-side, .pj-row { grid-template-columns: 1fr; gap: 32px; }
+    .pj-row { margin-top: 32px; }
+  }
+  @media (max-width: 560px) {
+    .projects { padding: 72px 0; }
+  }
+</style>
+
+<script>
+  const root = document.getElementById('projects');
+  const btn = root?.querySelector<HTMLButtonElement>('.see-all');
+  const curated = root?.querySelector<HTMLElement>('.curated');
+  const all = document.getElementById('all-projects');
+  if (root && btn && curated && all) {
+    btn.hidden = false;
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(open));
+      curated.hidden = open;
+      all.hidden = !open;
+      if (open) all.querySelectorAll<HTMLElement>('[data-fade]').forEach((el) => { el.style.opacity = '1'; el.style.transform = 'none'; });
+    });
+    const chips = all.querySelectorAll<HTMLButtonElement>('.chip');
+    const cards = all.querySelectorAll<HTMLElement>('article');
+    chips.forEach((chip) => chip.addEventListener('click', () => {
+      const k = chip.dataset.filter;
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+      cards.forEach((card) => {
+        const show = k === 'all' || card.dataset.status === k || (k === 'interiors' && card.dataset.interiors === 'true');
+        card.hidden = !show;
+      });
+    }));
+  }
+</script>

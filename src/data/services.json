@@ -1,0 +1,6 @@
+[
+  { "n": "01", "title": "Architectural design", "blurb": "Concept, 3D visualization and working drawings for houses, apartments and shops, including renovations and extensions.", "img": "p07_16", "alt": "3D render of a two-storey house facade" },
+  { "n": "02", "title": "Interior design", "blurb": "Fit-outs for homes, condo units, salons and restaurants, planned to your budget and drawn before anything is built.", "img": "p21_00", "alt": "Interior design of a dining and kitchen area" },
+  { "n": "03", "title": "Engineering services", "blurb": "Structural and civil coordination, plumbing, scheduling and safety, handled by people who also build.", "img": "p34_04", "alt": "A house under construction" },
+  { "n": "04", "title": "Design/build", "blurb": "One team from the first sketch to turnover, with site supervision and landscape work when the lot needs it.", "img": "p38_02", "alt": "A finished two-storey house with a metal gate" }
+]

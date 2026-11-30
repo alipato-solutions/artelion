@@ -1,0 +1,126 @@
+---
+import { Image } from 'astro:assets';
+import { getSite, primaryContact } from '../lib/site';
+import { img } from '../lib/images';
+import Icon from './Icon.astro';
+import Words from './Words.astro';
+import team from '../data/team.json';
+const site = await getSite();
+const cta = primaryContact(site);
+const lead = team[0];
+---
+<section class="hero on-black" id="top" aria-labelledby="hero-title">
+  <div class="copy">
+    <p class="eyebrow" data-hero-fade>Architecture, Interior Design, Engineering</p>
+    <h1 id="hero-title" data-hero-words><Words text="Homes and shops, from 3D design to keys." /></h1>
+    <p class="lede" data-hero-fade>A licensed architect and master plumber takes your house, apartment or shop from the first 3D through construction and site supervision, on budgets the big firms turn down.</p>
+    <div class="actions" data-hero-fade>
+      {cta && <a class="btn btn-light btn-block" href={cta.href} target="_blank" rel="noopener"><Icon name="messenger" class="ico" />Start your project</a>}
+      <a class="txt-link" href="#projects">View projects <Icon name="arrow" class="ico" /></a>
+    </div>
+  </div>
+
+  <div class="stage-img">
+    <div class="pic" data-hero-wipe>
+      <Image src={img('p11_09')} alt="3D design of a renovated two-storey residence in Greenmeadows, Quezon City" widths={[800, 1200, 1600, 2166]} sizes="(max-width: 1024px) 100vw, 60vw" loading="eager" fetchpriority="high" quality={80} />
+    </div>
+    <div class="rails" aria-hidden="true">
+      <i class="rx-l" data-rail-y></i><i class="rx-r" data-rail-y></i><b data-rail-x></b><s class="sq-l" data-pop></s><s class="sq-r" data-pop></s>
+    </div>
+    <div class="photo-label" data-hero-fade>After: our 3D design, Greenmeadows, Quezon City</div>
+  </div>
+
+  <aside class="proof" aria-label="Before photo of the same house" data-hero-rise>
+    <div class="pre">
+      <Image src={img('p12_06')} alt="The same Greenmeadows house before renovation" widths={[400, 720]} sizes="(max-width: 760px) 100vw, 360px" quality={80} />
+      <span class="before-tag">BEFORE</span>
+    </div>
+    <div class="txt"><b>2-Storey Residence Renovation</b><span>Greenmeadows, Quezon City, 2024. Same lot, same walls, a new house: the site photo we started from, and the design behind it.</span></div>
+  </aside>
+
+  <div class="cred" data-hero-fade-last>
+    <span class="seal" aria-hidden="true"><Icon name="seal" class="seal-ico" strokeWidth={1.8} /></span>
+    <p><b>{lead.name}</b>Principal Architect and Master Plumber, 12 years in architecture, interiors and construction.</p>
+  </div>
+</section>
+
+<style>
+  .hero {
+    --pad-l: max(var(--gutter), calc((100vw - var(--wrap)) / 2));
+    --panel: calc(528px + var(--pad-l));
+    position: relative; background: #000; color: #fff; overflow: hidden;
+    display: grid; grid-template-columns: var(--panel) 1fr; grid-template-rows: 1fr auto; height: 768px;
+    border-top: 1px solid #1f1f1d;
+  }
+  .copy { grid-area: 1 / 1; padding: 80px 56px 0 var(--pad-l); min-width: 0; }
+  .hero h1 { margin-top: 28px; font: 400 56px/1.05 var(--serif); letter-spacing: -0.02em; text-wrap: balance; }
+  .lede { margin-top: 24px; max-width: 440px; font-size: 17px; color: var(--on-black); }
+  .actions { margin-top: 36px; display: flex; align-items: center; flex-wrap: wrap; gap: 20px 28px; }
+
+  .cred { grid-area: 2 / 1; margin: 0 56px 56px var(--pad-l); display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: start; padding-top: 22px; border-top: 1px solid var(--line-on-black); font-size: 14px; line-height: 1.5; color: var(--on-black-soft); }
+  .cred b { display: block; font-weight: 600; color: #fff; }
+  .seal { width: 40px; height: 40px; border: 1px solid var(--gold); border-radius: 50%; display: grid; place-items: center; color: var(--gold); }
+  .seal :global(svg) { width: 18px; height: 18px; }
+
+  .stage-img { grid-area: 1 / 2 / 3 / 3; position: relative; overflow: hidden; background: #2a2a27; min-height: 0; }
+  .pic { position: absolute; inset: 0; }
+  .pic :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 56% 62%; }
+  .rails { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+  .rails i { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(255, 255, 255, 0.28); }
+  .rx-l { left: 0; } .rx-r { right: 64px; }
+  .rails b { position: absolute; bottom: 392px; left: 0; right: 64px; height: 1px; background: rgba(255, 255, 255, 0.28); }
+  .rails s { position: absolute; width: 7px; height: 7px; background: var(--gold); bottom: 389px; }
+  .sq-l { left: -3px; } .sq-r { right: 61px; }
+
+  .proof { grid-area: 1 / 2 / 3 / 3; align-self: end; justify-self: end; z-index: 3; margin: 0 64px 56px 0; width: 360px; background: #000; color: #fff; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); }
+  .pre { position: relative; height: 184px; overflow: hidden; }
+  .pre :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .txt { padding: 16px 18px 18px; font-size: 14px; line-height: 1.5; color: var(--on-black); }
+  .txt b { display: block; font: 400 19px/1.25 var(--serif); color: #fff; margin-bottom: 6px; }
+
+  @media (max-width: 1279px) {
+    .hero { --panel: 520px; }
+    .copy { padding-right: 40px; }
+    .hero h1 { font-size: 50px; }
+    .cred { margin-right: 40px; }
+  }
+
+  /* panel over stage */
+  @media (max-width: 1024px) {
+    .hero { display: grid; grid-template-columns: 1fr; grid-template-rows: auto; height: auto; --panel: 1fr; }
+    .copy { grid-area: 1 / 1; padding: 56px var(--gutter) 36px; }
+    .hero h1 { font-size: 50px; max-width: 16ch; }
+    .lede { max-width: 560px; }
+    .cred { grid-area: 2 / 1; margin: 0 var(--gutter) 40px; }
+    .stage-img { grid-area: 3 / 1; aspect-ratio: 16 / 10; }
+    .proof { grid-area: 3 / 1; width: 280px; margin: 0 24px 24px 0; }
+    .pre { height: 124px; }
+    .txt span { display: none; }
+    .txt { padding: 12px 16px 14px; }
+    .txt b { margin: 0; }
+    .rx-r { right: 24px; }
+    .rails b { bottom: 238px; right: 24px; }
+    .rails s { bottom: 235px; }
+    .sq-r { right: 21px; }
+  }
+
+  /* phone: copy, render, before card, credential, all on black except the render */
+  @media (max-width: 760px) {
+    .copy { padding: 32px 20px 28px; }
+    .hero h1 { font-size: 38px; line-height: 1.08; margin-top: 22px; max-width: none; }
+    .lede { font-size: 16px; margin-top: 18px; }
+    .actions { margin-top: 28px; flex-direction: column; align-items: stretch; gap: 20px; }
+    .actions .txt-link { align-self: flex-start; }
+    .stage-img { grid-area: 2 / 1; aspect-ratio: 4 / 3; }
+    .photo-label { top: 12px; left: 12px; max-width: calc(100% - 24px); font-size: 12px; }
+    .proof { grid-area: 3 / 1; justify-self: stretch; width: auto; margin: 0; box-shadow: none; border-top: 1px solid var(--line-on-black); }
+    .pre { height: auto; aspect-ratio: 16 / 9; }
+    .txt span { display: block; }
+    .txt { padding: 16px 20px 20px; }
+    .cred { grid-area: 4 / 1; margin: 0 20px; padding: 22px 0 32px; }
+    .rx-l, .rx-r { display: none; }
+    .rails b { bottom: 24%; left: 0; right: 0; }
+    .rails s { bottom: calc(24% - 3px); }
+    .sq-l { left: 0; } .sq-r { right: 0; }
+  }
+</style>
